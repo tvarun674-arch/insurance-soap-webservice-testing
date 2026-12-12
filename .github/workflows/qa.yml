@@ -16,7 +16,7 @@ jobs:
       - run: mvn -B package
       - run: |
           java -jar target/insurance-1.0.jar > server.log 2>&1 &
-          for i in {1..60}; do curl -fsS http://localhost:8080/soap11/insurance.wsdl -o served.wsdl && exit 0; sleep 1; done
+          for i in {1..60}; do curl -fsS http://localhost:8080/soap11/insuranceService.wsdl -o served.wsdl && exit 0; sleep 1; done
           cat server.log
           exit 1
       - run: npx --yes newman@6 run postman/Insurance.json -r cli,junit --reporter-junit-export newman.xml
