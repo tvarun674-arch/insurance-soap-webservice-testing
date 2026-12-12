@@ -1,0 +1,31 @@
+name: SOAP Regression
+on: [push, workflow_dispatch]
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: mvn -B package
+      - run: |
+          java -jar target/insurance-1.0.jar > server.log 2>&1 &
+          for i in {1..60}; do curl -fsS http://localhost:8080/soap11/insurance.wsdl -o served.wsdl && exit 0; sleep 1; done
+          cat server.log
+          exit 1
+      - run: npx --yes newman@6 run postman/Insurance.json -r cli,junit --reporter-junit-export newman.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soap-regression
+          path: |
+            target/surefire-reports
+            newman.xml
+            served.wsdl
+            server.log
