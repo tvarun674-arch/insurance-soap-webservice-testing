@@ -21,7 +21,7 @@ public class Insurance extends WsConfigurerAdapter {
  @Bean ServletRegistrationBean<MessageDispatcherServlet> soap12(org.springframework.context.ApplicationContext ctx){var s=new MessageDispatcherServlet();s.setApplicationContext(ctx);s.setMessageFactoryBeanName("soap12Factory");s.setTransformWsdlLocations(true);return new ServletRegistrationBean<>(s,"/soap12/*");}
  @Bean @Primary SaajSoapMessageFactory soap11Factory(){var f=new SaajSoapMessageFactory();f.setSoapVersion(SoapVersion.SOAP_11);return f;}
  @Bean SaajSoapMessageFactory soap12Factory(){var f=new SaajSoapMessageFactory();f.setSoapVersion(SoapVersion.SOAP_12);return f;}
- @Bean(name="insurance") SimpleWsdl11Definition wsdl(){return new SimpleWsdl11Definition(new ClassPathResource("insurance.wsdl"));}
+ @Bean(name="insuranceService") SimpleWsdl11Definition wsdl(){return new SimpleWsdl11Definition(new ClassPathResource("insurance.wsdl"));}
  @Bean SimpleXsdSchema schema(){return new SimpleXsdSchema(new ClassPathResource("insurance.xsd"));}
  @Override public void addInterceptors(List<EndpointInterceptor> list){var v=new PayloadValidatingInterceptor();v.setXsdSchema(schema());v.setValidateRequest(true);v.setValidateResponse(true);list.add(v);}
 }
