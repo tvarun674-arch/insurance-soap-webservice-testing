@@ -20,6 +20,14 @@ jobs:
           cat server.log
           exit 1
       - run: npx --yes newman@6 run postman/Insurance.json -r cli,junit --reporter-junit-export newman.xml
+      - name: Execute SoapUI Open Source
+        run: |
+          curl --fail --location --retry 3 https://dl.eviware.com/soapuios/5.7.2/SoapUI-5.7.2-linux-bin.tar.gz -o /tmp/soapui.tar.gz
+          mkdir -p /tmp/soapui soapui-results
+          tar -xzf /tmp/soapui.tar.gz -C /tmp/soapui
+          runner=$(find /tmp/soapui -name testrunner.sh -print -quit)
+          test -n "$runner"
+          bash "$runner" -r -j -f "$PWD/soapui-results" "$PWD/soapui/Insurance-soapui-project.xml"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,3 +37,4 @@ jobs:
             newman.xml
             served.wsdl
             server.log
+            soapui-results
