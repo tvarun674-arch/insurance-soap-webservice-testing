@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Insurance SOAP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Policy SOAP 11",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/soap11/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><i:PolicyRequest xmlns:i=\"urn:insurance\"><i:policyId>1</i:policyId></i:PolicyRequest></s:Body></s:Envelope>"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP success\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Active policy\",()=>pm.expect(pm.response.text()).to.include(\"ACTIVE\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policy SOAP 12",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/soap12/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/soap+xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><i:PolicyRequest xmlns:i=\"urn:insurance\"><i:policyId>1</i:policyId></i:PolicyRequest></s:Body></s:Envelope>"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP success\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Active policy\",()=>pm.expect(pm.response.text()).to.include(\"ACTIVE\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
